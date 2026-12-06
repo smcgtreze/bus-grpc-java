@@ -33,25 +33,32 @@ This will:
 
 ## Run
 
-After building, run the application with Maven:
+Start the gRPC server on port 8443:
 
 ```bash
-mvn exec:java -Dexec.mainClass="com.example.transports.Main"
+mvn exec:java -Dexec.mainClass="com.example.transports.app.ServerMain" -Dexec.args="--port 8443"
 ```
 
-Or run the packaged application if you add an executable jar packaging step.
+Run the sample client:
+
+```bash
+set CAPI_KEY=your-api-key
+mvn exec:java -Dexec.mainClass="com.example.transports.app.ClientMain" -Dexec.args="--target localhost:8443 --location 53.535402,-2.523009 --country GBR"
+```
+
+The server exposes all existing transport service definitions. The client uses
+`CAPI_KEY` and optional `CAPI_HOST`/`CAPI_PORT` environment variables unless
+matching command-line options are supplied.
+
+The blocking sample client prints the gRPC request round-trip duration after a
+`NextDepartures` response is received.
 
 ## Usage
 
-`Main` includes a couple of sample actions:
-
-- `executeSimpleGET()` performs a simple HTTPS GET request against a configured transport API host.
-- `main(...)` creates a `NextDeparturesServiceImpl` instance and requests next departures for a fixed location.
-
-Important configuration values are currently hardcoded in `Main`:
-- `httpPort` = `8443`
-- `capiKey` = `825858535684745631cd5fef5c1626ee`
-- `capiHost` = `busmaps.com`
+`Main` starts the gRPC server. Use `ServerMain` or `ClientMain` for explicit
+server and client launch behavior. Upstream API credentials come from
+`CAPI_KEY`, `CAPI_HOST`, and `CAPI_PORT`, or from the client command-line
+options.
 
 ## Protobuf and gRPC
 
