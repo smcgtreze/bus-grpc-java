@@ -14,7 +14,7 @@ public class LineServiceImpl extends LineServiceGrpc.LineServiceImplBase impleme
     @Override
     public String getHttpArguments(LineRequest request) {
         String httpArguments = "";
-        httpArguments = appendQueryParam(httpArguments, "routeHash2", request.getRouteHash2());
+        httpArguments = appendQueryParam(httpArguments, "routeId", request.getRouteId());
         httpArguments = appendQueryParam(httpArguments, "countryIso", request.getCountryIso());
         httpArguments = appendQueryParam(httpArguments, "regionName", request.getRegionName());
         httpArguments = appendQueryParam(httpArguments, "lang", request.getLang());
